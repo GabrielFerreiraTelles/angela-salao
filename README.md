@@ -40,8 +40,8 @@ Sistema completo de agendamento online para studios capilares, desenvolvido com 
 
 1. Clone o repositório:
 ```bash
-git clone https://github.com/seu-usuario/studio-capilar-angela.git
-cd studio-capilar-angela
+git clone https://github.com/GabrielFerreiraTelles/angela-salao.git
+cd angela-salao
 ```
 
 2. Instale as dependências:
