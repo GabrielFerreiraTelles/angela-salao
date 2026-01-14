@@ -1,0 +1,13 @@
+{
+  "name": "studio-capilar-angela",
+  "version": "1.0.0",
+  "description": "Sistema de agendamento para studio capilar",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "firebase": "^12.7.0"
+  },
+  "devDependencies": {}
+}

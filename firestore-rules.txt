@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ⚠️ REGRAS PARA DESENVOLVIMENTO - ACESSO PÚBLICO TOTAL
+    // ⚠️ IMPORTANTE: Estas regras permitem acesso total sem autenticação
+    // ⚠️ Use apenas para desenvolvimento/testes
+    // ⚠️ Para produção, implemente Firebase Authentication e regras mais restritivas
+    
+    // Coleção de Agendamentos
+    match /agendamentos/{agendamentoId} {
+      allow read, write: if true; // Acesso público para leitura e escrita
+    }
+    
+    // Coleção de Produtos
+    match /produtos/{produtoId} {
+      allow read, write: if true; // Acesso público para leitura e escrita
+    }
+    
+    // Coleção de Usuários
+    match /usuarios/{usuarioId} {
+      allow read, write: if true; // Acesso público total
+    }
+    
+    // Coleção de Sessão (armazena sessão atual do usuário)
+    match /sessao/{sessaoId} {
+      allow read, write: if true; // Acesso público
+    }
+    
+    // Coleção de Configuração (horários de atendimento)
+    match /configuracao/{configId} {
+      allow read, write: if true; // Acesso público total
+    }
+    
+    // Coleção de Bloqueios (dias e horários bloqueados)
+    match /bloqueios/{bloqueioId} {
+      allow read, write: if true; // Acesso público total
+    }
+  }
+}

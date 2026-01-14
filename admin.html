@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="css/admin-style.css">
+    <title>Painel Admin - Studio Capilar</title>
+</head>
+<body>
+    <header>
+        <h1>Studio Capilar - Painel Administrativo</h1>
+        <p class="admin-subtitle">Gestão completa de agendamentos e horários</p>
+    </header>
+
+ <!-- Painel Financeiro -->
+<div class="stats">
+    <h2><span>📊</span> Painel Financeiro</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-title">Agendamentos Hoje</div>
+            <div class="stat-value" id="agendamentosHoje">0</div>
+            <div class="stat-subtitle" id="subAgendamentosHoje">Carregando...</div>
+        </div>
+        
+        <div class="stat-card destaque">
+            <div class="stat-icon">💰</div>
+            <div class="stat-title">Receita do Mês</div>
+            <div class="stat-value" id="receitaMensal">R$ 0,00</div>
+            <div class="stat-subtitle" id="subReceitaMensal">0 agendamentos este mês</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-title">Lucro Líquido</div>
+            <div class="stat-value" id="lucroLiquido">R$ 0,00</div>
+            <div class="stat-subtitle" id="subLucroLiquido">Margem: 0%</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-title">Clientes Ativos</div>
+            <div class="stat-value" id="clientesAtivos">0</div>
+            <div class="stat-subtitle" id="subClientesAtivos">Últimos 30 dias</div>
+        </div>
+    </div>
+    
+    <!-- Resumo Rápido -->
+    <div class="resumo-rapido">
+        <div class="resumo-item">
+            <span>📊 Faturamento Bruto:</span>
+            <span id="faturamentoBruto">R$ 0,00</span>
+        </div>
+        <div class="resumo-item">
+            <span>📉 Custos Totais:</span>
+            <span id="custosTotais">R$ 0,00</span>
+        </div>
+        <div class="resumo-item">
+            <span>📊 Margem de Lucro:</span>
+            <span id="margemLucro" class="positivo">0%</span>
+        </div>
+    </div>
+</div>
+
+<!-- Sistema de Produtos e Estoque -->
+<div class="estoque-section">
+    <h2><span>📦</span> Gestão de Produtos & Estoque</h2>
+    
+    <!-- Formulário de Cadastro -->
+    <div class="produto-form">
+        <h3>📝 Cadastrar Novo Produto</h3>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="produtoNome">Nome do Produto:</label>
+                <input type="text" id="produtoNome" placeholder="Ex: Shampoo Anti-queda" autocomplete="off">
+            </div>
+            
+            <div class="form-group">
+                <label for="produtoCategoria">Categoria:</label>
+                <select id="produtoCategoria">
+                    <option value="">Selecione</option>
+                    <option value="shampoo">Shampoo</option>
+                    <option value="condicionador">Condicionador</option>
+                    <option value="mascara">Máscara</option>
+                    <option value="serum">Sérum</option>
+                    <option value="tonico">Tônico</option>
+                    <option value="oleo">Óleo</option>
+                    <option value="finalizador">Finalizador</option>
+                    <option value="tratamento">Tratamento</option>
+                    <option value="acessorios">Acessórios</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label for="produtoCusto">Preço de Compra (R$):</label>
+                <input type="number" id="produtoCusto" placeholder="0.00" step="0.01" min="0">
+            </div>
+            
+            <div class="form-group">
+                <label for="produtoQuantidade">Quantidade em Estoque:</label>
+                <input type="number" id="produtoQuantidade" placeholder="0" min="0" step="1">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="produtoDescricao">Descrição:</label>
+            <textarea id="produtoDescricao" placeholder="Descrição do produto..." rows="3"></textarea>
+        </div>
+        
+        <div class="form-actions">
+            <button type="button" id="btnLimparProduto" class="btn-secundario">
+                <span>🗑️</span> Limpar
+            </button>
+            <button type="button" id="btnSalvarProduto" class="btn-primario">
+                <span>💾</span> Salvar Produto
+            </button>
+        </div>
+    </div>
+    
+    <!-- Resumo de Estoque -->
+    <div class="controles-estoque">
+        <h3>📊 Resumo de Estoque</h3>
+        <div class="controles-grid">
+            <div class="controle-card">
+                <div class="controle-icon">⚠️</div>
+                <h4>Produtos em Alerta</h4>
+                <div id="alertaEstoque" class="alerta-container">
+                    <p>Carregando alertas...</p>
+                </div>
+            </div>
+            
+            <div class="controle-card">
+                <div class="controle-icon">📊</div>
+                <h4>Resumo Geral</h4>
+                <div class="resumo-estoque">
+                    <div class="resumo-item">
+                        <span>Total Produtos:</span>
+                        <span id="totalProdutos">0</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span>Valor Total:</span>
+                        <span id="valorTotalEstoque">R$ 0,00</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span>Sem Estoque:</span>
+                        <span id="baixoEstoque">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Lista de Produtos -->
+    <div class="lista-produtos">
+        <h3>📋 Produtos Cadastrados</h3>
+        <div class="filtros-produtos">
+            <input type="text" id="buscarProduto" placeholder="🔍 Buscar produto..." class="buscar-input">
+            <select id="filtroCategoria">
+                <option value="">Todas categorias</option>
+                <option value="shampoo">Shampoo</option>
+                <option value="condicionador">Condicionador</option>
+                <option value="mascara">Máscara</option>
+                <option value="serum">Sérum</option>
+                <option value="tonico">Tônico</option>
+                <option value="oleo">Óleo</option>
+                <option value="finalizador">Finalizador</option>
+                <option value="tratamento">Tratamento</option>
+                <option value="acessorios">Acessórios</option>
+            </select>
+            <select id="filtroEstoque">
+                <option value="">Todos</option>
+                <option value="normal">Estoque Normal</option>
+                <option value="zero">Sem Estoque</option>
+            </select>
+        </div>
+        
+        <div id="tabelaProdutos" class="tabela-container">
+            <div class="loading-state">
+                <div class="loading-spinner"></div>
+                <p>Carregando produtos...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Seção de Clientes com Planos -->
+    <div class="clientes-section">
+        <div class="agendamentos-header">
+            <h2><span>👥</span> Clientes com Planos</h2>
+            <div class="agendamentos-info">
+                <span id="totalClientesPlanos">0 clientes</span>
+                <span id="totalSessoesAtivas">0 sessões ativas</span>
+            </div>
+        </div>
+        
+        <div id="listaClientes" class="clientes-lista">
+            <div class="loading-state">
+                <div class="loading-spinner"></div>
+                <p>Carregando clientes...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="filter-container">
+        <div class="filter-row">
+            <div class="filter-group">
+                <label for="filtroMes">Filtrar por mês:</label>
+                <select id="filtroMes">
+                    <option value="">Todos os meses</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="filtroStatus">Status:</label>
+                <select id="filtroStatus">
+                    <option value="">Todos</option>
+                    <option value="confirmado">Confirmados</option>
+                    <option value="pendente">Pendentes</option>
+                    <option value="cancelado">Cancelados</option>
+                    <option value="concluido">Concluídos</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="filtroServico">Serviço:</label>
+                <select id="filtroServico">
+                    <option value="">Todos os serviços</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lista de Agendamentos -->
+    <div class="agendamentos-header">
+        <h2><span>📋</span> Agendamentos</h2>
+        <div class="agendamentos-info">
+            <span id="totalAgendamentos">0 agendamentos</span>
+            <span id="filtroAtivo">Mostrando todos</span>
+        </div>
+    </div>
+    
+    <div id="lista" class="agendamentos-lista">
+        <div class="loading-state">
+            <div class="loading-spinner"></div>
+            <p>Carregando agendamentos...</p>
+        </div>
+    </div>
+
+    <!-- Configuração de Horários de Atendimento -->
+    <div class="config-horarios-section">
+        <h2><span>⚙️</span> Configurar Horários de Atendimento</h2>
+        <p class="section-subtitle">Configure os dias e horários disponíveis para agendamento. A duração define o intervalo entre cada agendamento.</p>
+        
+        <div class="config-horarios-container">
+            <div class="config-dias-grid">
+                <!-- Configurações por dia serão inseridas via JavaScript -->
+            </div>
+            
+            <div class="config-actions">
+                <button id="btnSalvarHorarios" class="btn-primario">
+                    <span>💾</span> Salvar Configurações
+                </button>
+                <button id="btnRestaurarPadrao" class="btn-secundario">
+                    <span>🔄</span> Restaurar Padrão
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Painel de Bloqueio de Horários -->
+    <div class="bloqueio-section">
+        <h2><span>📅</span> Bloquear Horários/Dias</h2>
+        <div class="bloqueio-container">
+            <div class="calendario-wrapper">
+                <div class="calendario-header">
+                    <button id="prevMonth" class="cal-btn">◀</button>
+                    <h3 id="mesAtual">Dezembro 2024</h3>
+                    <button id="nextMonth" class="cal-btn">▶</button>
+                </div>
+                
+                <div class="dias-semana">
+                    <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div>
+                    <div>Qui</div><div>Sex</div><div>Sáb</div>
+                </div>
+                
+                <div id="calendarioDias" class="calendario-dias"></div>
+            </div>
+            
+            <div class="horarios-wrapper">
+                <h3 id="diaSelecionadoTitulo">Selecione um dia</h3>
+                <div id="horariosLista" class="horarios-grid">
+                    <div class="empty-horarios">
+                        <span>📅</span>
+                        <p>Selecione um dia para ver os horários</p>
+                    </div>
+                </div>
+                
+                <div class="bloqueio-acoes">
+                    <button id="btnBloquearDia" class="btn-bloquear-dia" disabled>
+                        <span>🚫</span> Bloquear Dia Inteiro
+                    </button>
+                    <button id="btnDesbloquearDia" class="btn-desbloquear-dia" disabled>
+                        <span>✅</span> Desbloquear Dia
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup de Análise Financeira -->
+<div id="popupFinanceiro" class="popup-overlay">
+    <div class="popup-container popup-receita">
+        <div class="popup-header">
+            <h3><span>💰</span> Análise Financeira Detalhada</h3>
+            <button class="close-popup" onclick="fecharPopup()">×</button>
+        </div>
+        
+        <div class="popup-content">
+            <!-- Período Selecionado -->
+            <div class="periodo-selecionado">
+                <h4>📅 Período: <span id="popupPeriodo">Este Mês</span></h4>
+                <div class="periodo-botoes">
+                    <button class="periodo-btn active" onclick="mudarPeriodo('mes')">Este Mês</button>
+                    <button class="periodo-btn" onclick="mudarPeriodo('semana')">Esta Semana</button>
+                    <button class="periodo-btn" onclick="mudarPeriodo('hoje')">Hoje</button>
+                    <button class="periodo-btn" onclick="mudarPeriodo('personalizado')">Personalizado</button>
+                </div>
+            </div>
+            
+            <!-- Indicadores Principais -->
+            <div class="indicadores">
+                <div class="indicador-card">
+                    <div class="label">Faturamento Bruto</div>
+                    <div class="valor" id="popupFaturamento">R$ 0,00</div>
+                    <div class="detalhe" id="detalheFaturamento">Serviços + Produtos</div>
+                </div>
+                
+                <div class="indicador-card">
+                    <div class="label">Custos Totais</div>
+                    <div class="valor" id="popupCustos">R$ 0,00</div>
+                    <div class="detalhe" id="detalheCustos">Produtos + Despesas</div>
+                </div>
+                
+                <div class="indicador-card">
+                    <div class="label">Lucro Líquido</div>
+                    <div class="valor" id="popupLucroLiquido">R$ 0,00</div>
+                    <div class="detalhe" id="detalheLucro">Faturamento - Custos</div>
+                </div>
+                
+                <div class="indicador-card">
+                    <div class="label">Margem de Lucro</div>
+                    <div class="valor" id="popupMargem">0%</div>
+                    <div class="detalhe" id="detalheMargem">Lucro / Faturamento</div>
+                </div>
+            </div>
+            
+            <!-- Gráfico de Desempenho -->
+            <div class="grafico-container">
+                <div class="grafico-titulo">
+                    <h4>📈 Desempenho Financeiro</h4>
+                    <div class="grafico-legenda">
+                        <div class="legenda-item">
+                            <div class="legenda-cor legenda-receita"></div>
+                            <span>Receita</span>
+                        </div>
+                        <div class="legenda-item">
+                            <div class="legenda-cor legenda-custo"></div>
+                            <span>Custos</span>
+                        </div>
+                        <div class="legenda-item">
+                            <div class="legenda-cor legenda-lucro"></div>
+                            <span>Lucro</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grafico-barras" id="graficoBarras">
+                    <!-- Barras serão geradas via JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Detalhamento por Serviço -->
+            <div class="tabela-detalhada">
+                <div class="tabela-header">
+                    <div>Serviço/Produto</div>
+                    <div>Quantidade</div>
+                    <div>Receita</div>
+                    <div>Lucro</div>
+                </div>
+                <div id="tabelaDetalhes">
+                    <!-- Linhas serão geradas via JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Resumo Final -->
+            <div class="resumo-final">
+                <h4>📋 Resumo Financeiro</h4>
+                <div class="resumo-grid">
+                    <div class="resumo-item">
+                        <span>Agendamentos Realizados:</span>
+                        <span id="resumoAgendamentos">0</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span>Ticket Médio:</span>
+                        <span id="resumoTicketMedio">R$ 0,00</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span>Lucro por Cliente:</span>
+                        <span id="resumoLucroCliente">R$ 0,00</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span>Retorno sobre Investimento:</span>
+                        <span id="resumoROI">0%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Ações -->
+            <div class="popup-actions">
+                <button class="btn-popup btn-exportar" onclick="exportarRelatorio()">
+                    <span>📥</span> Exportar para Excel
+                </button>
+                <button class="btn-popup btn-relatorio" onclick="gerarRelatorioCompleto()">
+                    <span>📊</span> Gerar Relatório Detalhado
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/config.js"></script>
+    <script type="module" src="js/config-horarios.js"></script>
+    <script type="module" src="js/admin.js"></script>
+    <script type="module" src="js/bloqueio.js"></script>
+    <script type="module" src="js/admin-horarios.js"></script>
+    
+    <script>
+        // Funções de controle rápido
+        function backupDados() {
+            alert("⚠️ IMPORTANTE: FAÇA BACKUP DOS DADOS REGULARMENTE!\n\nUse a técnica de MVP e mantenha backups atualizados.\n\nClique em 'OK' para simular backup.");
+            console.log("Backup iniciado...");
+            // Aqui você implementaria a lógica real de backup
+        }
+        
+        function exportarDados() {
+            alert("Exportando dados para Excel...");
+        }
+        
+        function gerarRelatorio() {
+            alert("Gerando relatório financeiro...");
+        }
+        
+        function sincronizarNuvem() {
+            alert("Sincronizando com nuvem...");
+        }
+    </script>
+</body>
+</html>

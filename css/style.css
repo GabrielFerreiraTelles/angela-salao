@@ -1,0 +1,1903 @@
+/* ===== RESET E BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.5;
+}
+
+/* ===== CONTAINER PRINCIPAL ===== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #111;
+    border-radius: 20px;
+    padding: 25px;
+    border: 2px solid #333;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #4caf50 0%, #2e7d32 100%);
+    border-radius: 20px 20px 0 0;
+}
+
+/* ===== HEADER ===== */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #333;
+}
+
+.header h1 {
+    color: #4caf50;
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 5px;
+    text-shadow: 0 2px 10px rgba(76, 175, 80, 0.3);
+}
+
+.subtitle {
+    color: #aaa;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* ===== SEÇÃO DE PLANOS ===== */
+.plano-section {
+    background: #1a1a1a;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 30px;
+    border: 1px solid #333;
+    position: relative;
+    overflow: hidden;
+}
+
+.plano-section h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.plano-section h2 span {
+    color: #4caf50;
+    font-size: 1.8rem;
+}
+
+.plano-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.plano-card {
+    background: #222;
+    padding: 25px;
+    border-radius: 12px;
+    border: 2px solid #444;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.plano-card:hover {
+    transform: translateY(-5px);
+    border-color: #ffffff;
+    box-shadow: 0 10px 25px rgba(99, 99, 99, 0.2);
+}
+
+.plano-card.destacado {
+    border-color: #4caf50;
+    background: linear-gradient(145deg, #222 0%, #1a1a1a 100%);
+}
+
+.plano-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #4caf50;
+    color: #000;
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.plano-card h3 {
+    color: #fff;
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.plano-preco {
+    font-size: 2.2rem;
+    color: #4caf50;
+    font-weight: 800;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.plano-beneficios {
+    list-style: none;
+    margin: 20px 0;
+}
+
+.plano-beneficios li {
+    color: #ddd;
+    padding: 8px 0;
+    border-bottom: 1px solid #333;
+    font-size: 0.95rem;
+}
+
+.plano-beneficios li:last-child {
+    border-bottom: none;
+}
+
+.plano-btn {
+    width: 100%;
+    padding: 15px;
+    background: #333;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 15px;
+}
+
+.plano-btn.destaque {
+    background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+    color: #000;
+    font-weight: 800;
+}
+
+.plano-btn:hover {
+    background: #444;
+    transform: scale(1.02);
+}
+
+.plano-btn.destaque:hover {
+    background: linear-gradient(135deg, #43a047 0%, #1b5e20 100%);
+}
+
+/* ===== SEÇÃO DO FORMULÁRIO ===== */
+.form-section {
+    background: #1a1a1a;
+    border-radius: 16px;
+    padding: 25px;
+    border: 1px solid #333;
+}
+
+.form-section h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-section h2 span {
+    color: #4caf50;
+    font-size: 1.8rem;
+}
+
+/* ===== FORMULÁRIO ===== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ddd;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+input, select {
+    width: 100%;
+    padding: 16px;
+    border-radius: 10px;
+    border: 2px solid #444;
+    background: #222;
+    color: #fff;
+    font-size: 16px;
+    transition: all 0.2s;
+    outline: none;
+}
+
+input[readonly] {
+    cursor: pointer;
+    user-select: none;
+}
+
+/* ===== CALENDÁRIO CUSTOMIZADO ===== */
+.calendario-customizado {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid #444;
+    margin-top: 10px;
+    position: absolute;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    width: calc(100% - 4px);
+    max-width: 400px;
+}
+
+.cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.cal-header h3 {
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.cal-btn-prev,
+.cal-btn-next {
+    background: #4caf50;
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.cal-btn-prev:hover,
+.cal-btn-next:hover {
+    background: #43a047;
+    transform: scale(1.1);
+}
+
+.cal-dias-semana {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    margin-bottom: 10px;
+    color: #888;
+    font-weight: 600;
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+    font-size: 0.9rem;
+}
+
+.cal-dias {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.cal-dia {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #222;
+    color: #fff;
+    font-weight: 500;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+    position: relative;
+}
+
+.cal-dia:hover:not(.cal-dia-vazio):not(.cal-dia-bloqueado):not(.cal-dia-indisponivel) {
+    background: #2a2a2a;
+    transform: scale(1.05);
+}
+
+.cal-dia-vazio {
+    background: transparent;
+    cursor: default;
+}
+
+.cal-dia-bloqueado {
+    background: rgba(244, 67, 54, 0.2);
+    color: transparent;
+    border: 2px solid #f44336;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.cal-dia-bloqueado::after {
+    content: '✕';
+    position: absolute;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #f44336;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+.cal-dia-passado {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background: #1a1a1a;
+}
+
+.cal-dia-indisponivel {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #2a2a2a;
+    border: 1px solid #555;
+    color: #888;
+}
+
+.cal-dia-selecionado {
+    background: #4caf50;
+    color: #000;
+    font-weight: 800;
+    border: 2px solid #4caf50;
+}
+
+.cal-dia-disponivel {
+    background: #2d2d2d;
+}
+
+input:focus, select:focus {
+    border-color: #4caf50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+    background: #2a2a2a;
+}
+
+select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='%234caf50' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 16px;
+    padding-right: 45px;
+    cursor: pointer;
+}
+
+/* ===== SEÇÃO DE PRODUTOS ===== */
+.produtos-section {
+    background: #222;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+    border: 1px solid #444;
+}
+
+.produtos-section h4 {
+    color: #4caf50;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+}
+
+.produtos-lista {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.produto-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: #2a2a2a;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    border-left: 3px solid #4caf50;
+}
+
+.produto-info {
+    flex: 1;
+}
+
+.produto-nome {
+    display: block;
+    color: #fff;
+    font-weight: 500;
+    margin-bottom: 3px;
+}
+
+.produto-desc {
+    display: block;
+    color: #aaa;
+    font-size: 0.85rem;
+}
+
+.produto-preco {
+    color: #4caf50;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.total-produtos {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 15px;
+    border-top: 1px solid #444;
+    color: #fff;
+    font-weight: 600;
+}
+
+/* ===== SEÇÃO TOTAL ===== */
+.total-section {
+    background: #222;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 25px 0;
+    border: 1px solid #444;
+}
+
+.total-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: #ddd;
+}
+
+.total-geral {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 15px;
+    border-top: 2px solid #444;
+    margin-top: 15px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #4caf50;
+}
+
+/* ===== BOTÃO AGENDAR ===== */
+.btn-agendar {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+    color: #000;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.btn-agendar:hover {
+    background: linear-gradient(135deg, #43a047 0%, #1b5e20 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+}
+
+.btn-agendar:active {
+    transform: translateY(0);
+}
+
+/* ===== BOTÃO DE PLANOS ===== */
+.btn-planos {
+    background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%);
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(156, 39, 176, 0.3);
+}
+
+.btn-planos:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(156, 39, 176, 0.5);
+    background: linear-gradient(135deg, #ab47bc 0%, #8e24aa 100%);
+}
+
+.btn-planos:active {
+    transform: translateY(0);
+}
+
+/* ===== INFO BOX ===== */
+.info-box {
+    background: rgba(76, 175, 80, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 25px;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    color: #ddd;
+    font-size: 0.9rem;
+}
+
+.info-box p {
+    margin-bottom: 5px;
+}
+
+.info-box strong {
+    color: #4caf50;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #222;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4caf50;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #43a047;
+}
+
+/* ===== RESPONSIVIDADE MOBILE COMPLETA ===== */
+/* Tablets (até 1024px) */
+@media (max-width: 1024px) {
+    .container {
+        padding: 20px;
+    }
+    
+    .plano-cards {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+}
+
+/* Tablets Pequenos / Smartphones Grandes (até 768px) */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+    
+    .container {
+        padding: 18px;
+        border-radius: 16px;
+    }
+    
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .form-section {
+        padding: 20px;
+    }
+    
+    .form-section h2 {
+        font-size: 1.5rem;
+    }
+    
+    .plano-cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .form-group {
+        margin-bottom: 18px;
+    }
+    
+    .form-group label {
+        font-size: 0.95rem;
+    }
+    
+    input, 
+    select, 
+    textarea {
+        padding: 12px;
+        font-size: 0.95rem;
+    }
+    
+    .calendario-customizado {
+        max-width: 100%;
+        padding: 15px;
+    }
+    
+    .cal-header h3 {
+        font-size: 1.1rem;
+    }
+    
+    .cal-btn-prev,
+    .cal-btn-next {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+    }
+    
+    .cal-dias-semana {
+        font-size: 0.85rem;
+        padding: 8px 0;
+    }
+    
+    .cal-dia {
+        font-size: 0.9rem;
+    }
+    
+    .plano-preco {
+        font-size: 1.8rem;
+    }
+    
+    .plano-card {
+        padding: 20px;
+    }
+    
+    .total-section {
+        padding: 15px;
+    }
+    
+    .total-item,
+    .total-geral {
+        font-size: 0.95rem;
+    }
+    
+    .btn-agendar,
+    .btn-planos {
+        padding: 14px 24px;
+        font-size: 1rem;
+    }
+    
+    .produtos-section {
+        padding: 15px;
+    }
+    
+    .produtos-lista {
+        gap: 12px;
+    }
+    
+    .produto-item {
+        padding: 12px;
+    }
+}
+
+/* Smartphones Grandes (até 600px) */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        padding: 15px;
+        border-radius: 14px;
+    }
+    
+    .header {
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+    }
+    
+    .header h1 {
+        font-size: 1.75rem;
+    }
+    
+    .subtitle {
+        font-size: 0.95rem;
+    }
+    
+    .form-section,
+    .plano-section {
+        padding: 18px;
+    }
+    
+    .form-section h2 {
+        font-size: 1.4rem;
+    }
+    
+    .plano-section h2 {
+        font-size: 1.4rem;
+    }
+    
+    .form-group {
+        margin-bottom: 15px;
+    }
+    
+    input,
+    select,
+    textarea {
+        padding: 11px;
+        font-size: 0.9rem;
+    }
+    
+    .calendario-customizado {
+        padding: 12px;
+        margin-top: 8px;
+    }
+    
+    .cal-header {
+        margin-bottom: 15px;
+    }
+    
+    .cal-header h3 {
+        font-size: 1rem;
+    }
+    
+    .cal-btn-prev,
+    .cal-btn-next {
+        width: 30px;
+        height: 30px;
+        font-size: 0.85rem;
+    }
+    
+    .cal-dias-semana {
+        font-size: 0.8rem;
+    }
+    
+    .cal-dia {
+        font-size: 0.85rem;
+    }
+    
+    .cal-dia-bloqueado::after {
+        font-size: 1.2rem;
+    }
+    
+    .plano-card {
+        padding: 18px;
+    }
+    
+    .plano-preco {
+        font-size: 1.6rem;
+    }
+    
+    .plano-beneficios {
+        font-size: 0.9rem;
+    }
+    
+    .total-section {
+        padding: 12px;
+    }
+    
+    .total-item,
+    .total-geral {
+        font-size: 0.9rem;
+    }
+    
+    .btn-agendar,
+    .btn-planos,
+    .plano-btn {
+        padding: 12px 20px;
+        font-size: 0.95rem;
+    }
+    
+    .produtos-section h4 {
+        font-size: 1.1rem;
+    }
+    
+    .produto-item {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+    
+    .info-box {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+}
+
+/* iPhone 12/13 Pro Max e similares (até 428px) */
+@media (max-width: 428px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        padding: 16px;
+        border-radius: 14px;
+    }
+    
+    .header h1 {
+        font-size: 1.7rem;
+    }
+    
+    .subtitle {
+        font-size: 0.92rem;
+    }
+    
+    .form-section,
+    .plano-section {
+        padding: 16px;
+        margin-bottom: 18px;
+    }
+    
+    .form-section h2,
+    .plano-section h2 {
+        font-size: 1.35rem;
+        margin-bottom: 18px;
+    }
+    
+    .form-group {
+        margin-bottom: 16px;
+    }
+    
+    input,
+    select,
+    textarea {
+        padding: 11px;
+        font-size: 0.92rem;
+    }
+    
+    .calendario-customizado {
+        padding: 12px;
+        margin-top: 8px;
+    }
+    
+    .cal-header h3 {
+        font-size: 0.98rem;
+    }
+    
+    .cal-btn-prev,
+    .cal-btn-next {
+        width: 30px;
+        height: 30px;
+        font-size: 0.85rem;
+    }
+    
+    .cal-dias-semana {
+        font-size: 0.78rem;
+    }
+    
+    .cal-dia {
+        font-size: 0.82rem;
+    }
+    
+    .plano-card {
+        padding: 16px;
+    }
+    
+    .plano-preco {
+        font-size: 1.55rem;
+    }
+    
+    .total-section {
+        padding: 14px;
+    }
+    
+    .btn-agendar,
+    .btn-planos {
+        padding: 14px 20px;
+        font-size: 1rem;
+    }
+}
+
+/* iPhone 12/13 e similares (até 390px) */
+@media (max-width: 390px) {
+    body {
+        padding: 8px;
+    }
+    
+    .container {
+        padding: 14px;
+        border-radius: 12px;
+    }
+    
+    .header {
+        margin-bottom: 18px;
+        padding-bottom: 12px;
+    }
+    
+    .header h1 {
+        font-size: 1.6rem;
+        margin-bottom: 4px;
+        line-height: 1.2;
+    }
+    
+    .subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .form-section,
+    .plano-section {
+        padding: 15px;
+        margin-bottom: 18px;
+    }
+    
+    .form-section h2,
+    .plano-section h2 {
+        font-size: 1.3rem;
+        margin-bottom: 18px;
+    }
+    
+    .form-section h2 span,
+    .plano-section h2 span {
+        font-size: 1.5rem;
+    }
+    
+    .form-group {
+        margin-bottom: 15px;
+    }
+    
+    .form-group label {
+        font-size: 0.9rem;
+        margin-bottom: 6px;
+    }
+    
+    input,
+    select,
+    textarea {
+        padding: 10px;
+        font-size: 0.9rem;
+        border-radius: 8px;
+    }
+    
+    .form-row {
+        gap: 12px;
+    }
+    
+    .calendario-customizado {
+        padding: 10px;
+        margin-top: 8px;
+        border-radius: 10px;
+    }
+    
+    .cal-header {
+        margin-bottom: 12px;
+    }
+    
+    .cal-header h3 {
+        font-size: 0.95rem;
+    }
+    
+    .cal-btn-prev,
+    .cal-btn-next {
+        width: 28px;
+        height: 28px;
+        font-size: 0.8rem;
+    }
+    
+    .cal-dias-semana {
+        font-size: 0.75rem;
+        padding: 6px 0;
+        margin-bottom: 8px;
+    }
+    
+    .cal-dias {
+        gap: 6px;
+    }
+    
+    .cal-dia {
+        font-size: 0.8rem;
+        border-radius: 6px;
+    }
+    
+    .cal-dia-bloqueado::after {
+        font-size: 1.1rem;
+    }
+    
+    .plano-cards {
+        gap: 15px;
+    }
+    
+    .plano-card {
+        padding: 15px;
+        border-radius: 10px;
+    }
+    
+    .plano-card h3 {
+        font-size: 1.3rem;
+    }
+    
+    .plano-preco {
+        font-size: 1.5rem;
+        margin: 12px 0;
+    }
+    
+    .plano-beneficios {
+        font-size: 0.85rem;
+        margin: 15px 0;
+    }
+    
+    .plano-beneficios li {
+        padding: 6px 0;
+    }
+    
+    .plano-badge {
+        font-size: 0.7rem;
+        padding: 4px 8px;
+        top: 10px;
+        right: 10px;
+    }
+    
+    .total-section {
+        padding: 12px;
+        border-radius: 10px;
+    }
+    
+    .total-item {
+        padding: 10px 0;
+        font-size: 0.9rem;
+    }
+    
+    .total-geral {
+        padding: 15px 0;
+        font-size: 1.1rem;
+    }
+    
+    .btn-agendar,
+    .btn-planos {
+        padding: 12px 18px;
+        font-size: 0.95rem;
+        width: 100%;
+        border-radius: 10px;
+    }
+    
+    .plano-btn {
+        padding: 10px 18px;
+        font-size: 0.9rem;
+        border-radius: 8px;
+    }
+    
+    .produtos-section {
+        padding: 12px;
+        border-radius: 10px;
+    }
+    
+    .produtos-section h4 {
+        font-size: 1rem;
+        margin-bottom: 12px;
+    }
+    
+    .produtos-lista {
+        gap: 10px;
+    }
+    
+    .produto-item {
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+    }
+    
+    .produto-preco {
+        font-size: 0.9rem;
+    }
+    
+    .total-produtos {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Smartphones Médios (até 480px) */
+@media (max-width: 480px) {
+    body {
+        padding: 8px;
+    }
+    
+    .container {
+        padding: 12px;
+        border-radius: 12px;
+    }
+    
+    .header {
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+    }
+    
+    .header h1 {
+        font-size: 1.6rem;
+        margin-bottom: 4px;
+    }
+    
+    .subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .form-section,
+    .plano-section {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .form-section h2,
+    .plano-section h2 {
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+    }
+    
+    .form-section h2 span,
+    .plano-section h2 span {
+        font-size: 1.5rem;
+    }
+    
+    .form-group {
+        margin-bottom: 15px;
+    }
+    
+    .form-group label {
+        font-size: 0.9rem;
+        margin-bottom: 6px;
+    }
+    
+    input,
+    select,
+    textarea {
+        padding: 10px;
+        font-size: 0.9rem;
+        border-radius: 8px;
+    }
+    
+    .form-row {
+        gap: 12px;
+    }
+    
+    .calendario-customizado {
+        padding: 10px;
+        margin-top: 8px;
+        border-radius: 10px;
+    }
+    
+    .cal-header {
+        margin-bottom: 12px;
+    }
+    
+    .cal-header h3 {
+        font-size: 0.95rem;
+    }
+    
+    .cal-btn-prev,
+    .cal-btn-next {
+        width: 28px;
+        height: 28px;
+        font-size: 0.8rem;
+    }
+    
+    .cal-dias-semana {
+        font-size: 0.75rem;
+        padding: 6px 0;
+        margin-bottom: 8px;
+    }
+    
+    .cal-dias {
+        gap: 6px;
+    }
+    
+    .cal-dia {
+        font-size: 0.8rem;
+        border-radius: 6px;
+    }
+    
+    .cal-dia-bloqueado::after {
+        font-size: 1.1rem;
+    }
+    
+    .plano-cards {
+        gap: 15px;
+    }
+    
+    .plano-card {
+        padding: 15px;
+        border-radius: 10px;
+    }
+    
+    .plano-card h3 {
+        font-size: 1.3rem;
+    }
+    
+    .plano-preco {
+        font-size: 1.5rem;
+        margin: 12px 0;
+    }
+    
+    .plano-beneficios {
+        font-size: 0.85rem;
+        margin: 15px 0;
+    }
+    
+    .plano-beneficios li {
+        padding: 6px 0;
+    }
+    
+    .plano-badge {
+        font-size: 0.7rem;
+        padding: 4px 8px;
+        top: 10px;
+        right: 10px;
+    }
+    
+    .total-section {
+        padding: 12px;
+        border-radius: 10px;
+    }
+    
+    .total-item {
+        padding: 10px 0;
+        font-size: 0.9rem;
+    }
+    
+    .total-geral {
+        padding: 15px 0;
+        font-size: 1.1rem;
+    }
+    
+    .btn-agendar,
+    .btn-planos {
+        padding: 12px 18px;
+        font-size: 0.95rem;
+        width: 100%;
+        border-radius: 10px;
+    }
+    
+    .plano-btn {
+        padding: 10px 18px;
+        font-size: 0.9rem;
+        border-radius: 8px;
+    }
+    
+    .produtos-section {
+        padding: 12px;
+        border-radius: 10px;
+    }
+    
+    .produtos-section h4 {
+        font-size: 1rem;
+        margin-bottom: 12px;
+    }
+    
+    .produtos-lista {
+        gap: 10px;
+    }
+    
+    .produto-item {
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+    }
+    
+    .produto-preco {
+        font-size: 0.9rem;
+    }
+    
+    .total-produtos {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+    
+    .info-box {
+        padding: 12px;
+        font-size: 0.85rem;
+        border-radius: 8px;
+    }
+    
+    .info-box p {
+        margin-bottom: 8px;
+    }
+}
+
+/* Smartphones Pequenos (até 360px) */
+@media (max-width: 360px) {
+    body {
+        padding: 5px;
+    }
+    
+    .container {
+        padding: 10px;
+        border-radius: 10px;
+    }
+    
+    .header h1 {
+        font-size: 1.4rem;
+    }
+    
+    .subtitle {
+        font-size: 0.85rem;
+    }
+    
+    .form-section,
+    .plano-section {
+        padding: 12px;
+    }
+    
+    .form-section h2,
+    .plano-section h2 {
+        font-size: 1.2rem;
+    }
+    
+    .form-section h2 span,
+    .plano-section h2 span {
+        font-size: 1.4rem;
+    }
+    
+    input,
+    select,
+    textarea {
+        padding: 9px;
+        font-size: 0.85rem;
+    }
+    
+    .calendario-customizado {
+        padding: 8px;
+    }
+    
+    .cal-header h3 {
+        font-size: 0.9rem;
+    }
+    
+    .cal-btn-prev,
+    .cal-btn-next {
+        width: 26px;
+        height: 26px;
+        font-size: 0.75rem;
+    }
+    
+    .cal-dias-semana {
+        font-size: 0.7rem;
+    }
+    
+    .cal-dias {
+        gap: 5px;
+    }
+    
+    .cal-dia {
+        font-size: 0.75rem;
+    }
+    
+    .plano-card {
+        padding: 12px;
+    }
+    
+    .plano-card h3 {
+        font-size: 1.2rem;
+    }
+    
+    .plano-preco {
+        font-size: 1.3rem;
+    }
+    
+    .plano-beneficios {
+        font-size: 0.8rem;
+    }
+    
+    .total-geral {
+        font-size: 1rem;
+    }
+    
+    .btn-agendar,
+    .btn-planos {
+        padding: 11px 16px;
+        font-size: 0.9rem;
+    }
+    
+    .produto-item {
+        font-size: 0.8rem;
+    }
+}
+
+/* ===== ANIMAÇÕES ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.plano-card {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.produto-item {
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* ===== MODAL DE LOGIN/CADASTRO ===== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-container {
+    background: #111;
+    border-radius: 20px;
+    border: 2px solid #4caf50;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: slideUp 0.4s ease;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    border-bottom: 1px solid #333;
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, transparent 100%);
+}
+
+.modal-header h3 {
+    color: #fff;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.modal-header h3 span {
+    color: #4caf50;
+    font-size: 1.8rem;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 2rem;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+.close-modal:hover {
+    color: #f44336;
+    background: rgba(244, 67, 54, 0.1);
+    transform: rotate(90deg);
+}
+
+.modal-content {
+    padding: 25px;
+}
+
+.modal-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #333;
+}
+
+.modal-tab {
+    flex: 1;
+    padding: 12px;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: #aaa;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.modal-tab.active {
+    color: #4caf50;
+    border-bottom-color: #4caf50;
+}
+
+.modal-tab:hover {
+    color: #fff;
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.btn-modal {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 10px;
+}
+
+.btn-modal:hover {
+    background: linear-gradient(135deg, #43a047 0%, #1b5e20 100%);
+    transform: scale(1.02);
+}
+
+/* ===== BOTÕES DE LOGIN/LOGOUT ===== */
+.btn-login {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-login:hover {
+    background: linear-gradient(135deg, #43a047 0%, #1b5e20 100%);
+    transform: scale(1.05);
+}
+
+.btn-logout {
+    padding: 8px 16px;
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-logout:hover {
+    background: #444;
+    border-color: #f44336;
+    color: #f44336;
+}
+
+/* ===== PAINEL DO CLIENTE ===== */
+.painel-cliente {
+    background: #1a1a1a;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 30px;
+    border: 1px solid #333;
+}
+
+.painel-cliente h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.painel-cliente h2 span {
+    color: #4caf50;
+    font-size: 1.8rem;
+}
+
+.pacotes-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.pacote-card {
+    background: #222;
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid #444;
+    transition: all 0.3s;
+}
+
+.pacote-card:hover {
+    border-color: #4caf50;
+    transform: translateY(-2px);
+}
+
+.pacote-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.pacote-nome {
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.pacote-status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.pacote-status.ativo {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4caf50;
+    border: 1px solid #4caf50;
+}
+
+.pacote-status.esgotado {
+    background: rgba(244, 67, 54, 0.2);
+    color: #f44336;
+    border: 1px solid #f44336;
+}
+
+.pacote-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.pacote-info-item {
+    text-align: center;
+}
+
+.pacote-info-label {
+    color: #aaa;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+}
+
+.pacote-info-value {
+    color: #4caf50;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.pacote-acoes {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+}
+
+.btn-agendar-pacote {
+    width: 100%;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+.btn-agendar-pacote:hover:not(:disabled) {
+    background: linear-gradient(135deg, #43a047 0%, #1b5e20 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(76, 175, 80, 0.5);
+}
+
+.btn-agendar-pacote:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+}
+
+.btn-agendar-pacote:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #333;
+    color: #888;
+    box-shadow: none;
+}
+
+/* ===== POPUP DE NOTIFICAÇÃO ===== */
+.popup-notificacao {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    z-index: 3000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+.popup-notificacao-content {
+    background: #111;
+    border-radius: 20px;
+    border: 2px solid #4caf50;
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: slideUp 0.4s ease;
+    text-align: center;
+}
+
+.popup-notificacao-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    animation: pulse 1s ease infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.popup-notificacao-title {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.popup-notificacao-message {
+    color: #ddd;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    white-space: pre-line;
+}
+
+.popup-notificacao-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.popup-notificacao-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    min-width: 120px;
+}
+
+.popup-notificacao-btn-primary {
+    background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+    color: #000;
+}
+
+.popup-notificacao-btn-primary:hover {
+    background: linear-gradient(135deg, #43a047 0%, #1b5e20 100%);
+    transform: scale(1.05);
+}
+
+.popup-notificacao-btn-secondary {
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+}
+
+.popup-notificacao-btn-secondary:hover {
+    background: #444;
+    border-color: #4caf50;
+    color: #4caf50;
+}
+
+/* Responsividade do Modal */
+@media (max-width: 768px) {
+    .modal-container {
+        max-width: 95%;
+        margin: 10px;
+    }
+    
+    .modal-header {
+        padding: 20px;
+    }
+    
+    .modal-content {
+        padding: 20px;
+    }
+    
+    .pacote-info {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .popup-notificacao-content {
+        max-width: 95%;
+        padding: 25px;
+    }
+    
+    .popup-notificacao-icon {
+        font-size: 3rem;
+    }
+    
+    .popup-notificacao-title {
+        font-size: 1.3rem;
+    }
+    
+    .popup-notificacao-message {
+        font-size: 0.95rem;
+    }
+    
+    .popup-notificacao-buttons {
+        flex-direction: column;
+    }
+    
+    .popup-notificacao-btn {
+        width: 100%;
+    }
+}

@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Agendamento - Studio Capilar</title>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Cabeçalho -->
+        <header class="header">
+            <h1>Studio Capilar</h1>
+            <p class="subtitle">Agendamento Online</p>
+            <!-- Botão de Login/Perfil -->
+            <div style="margin-top: 15px;">
+                <button id="btnLogin" class="btn-login">
+                    <span>👤</span> Entrar / Cadastrar
+                </button>
+                <div id="usuarioLogado" style="display: none; text-align: center;">
+                    <div style="color: #4caf50; font-weight: 600; margin-bottom: 10px;">
+                        <span>👤</span> <span id="nomeUsuario">Nome</span>
+                    </div>
+                    <button id="btnLogout" class="btn-logout">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Painel do Cliente (quando logado) -->
+        <div id="painelCliente" class="painel-cliente" style="display: none;">
+            <h2><span>📋</span> Meus Pacotes</h2>
+            <div id="pacotesCliente" class="pacotes-lista"></div>
+            
+            <h2 style="margin-top: 30px;"><span>📅</span> Meus Agendamentos</h2>
+            <div id="agendamentosCliente" class="agendamentos-lista"></div>
+        </div>
+
+        <!-- Formulário de Agendamento -->
+        <div class="form-section">
+            <h2><span>📅</span> Novo Agendamento</h2>
+            
+            <div class="form-group">
+                <label for="nome">Nome Completo:</label>
+                <input type="text" id="nome" placeholder="Digite seu nome completo" autocomplete="name">
+            </div>
+
+            <div class="form-group">
+                <label for="servico">Serviço Desejado:</label>
+                <select id="servico">
+                    <option value="0">Selecione um serviço</option>
+                    <optgroup label="🎁 Combos">
+                        <option value="99" data-servico-id="corte-tratamento">Corte + Tratamento Capilar - R$ 99,00</option>
+                        <option value="99" data-servico-id="escova-corte-tratamento">Escova + Corte + Tratamento Capilar - R$ 99,00</option>
+                        <option value="99" data-servico-id="coloracao-hidratacao">Coloração Normal com Hidratação - R$ 99,00</option>
+                        <option value="90" data-servico-id="spa-color-terapeutico-essencial">Spa Color Terapêutico Essencial - R$ 90,00</option>
+                        <option value="118" data-servico-id="cronograma-reposicao-lipidica-nutritiva">1 sessão cronograma terapêutica reposição lipídica nutritiva - R$ 118,00</option>
+                        <option value="138" data-servico-id="cronograma-reconstrucao-proteinas">1 sessão cronograma terapêutica reconstrução de proteínas - R$ 138,00</option>
+                        <option value="118" data-servico-id="cronograma-reposicao-hidratacao">1 sessão cronograma terapêutica reposição e hidratação - R$ 118,00</option>
+                        <option value="178" data-servico-id="cronograma-sob-avaliacao">1 sessão cronograma terapêutica sob avaliação - R$ 178,00</option>
+                    </optgroup>
+                    <optgroup label="✂️ Serviços Simples">
+                        <option value="65" data-servico-id="corte">Corte - R$ 65,00</option>
+                        <option value="45" data-servico-id="escova-curto">Escova Curto (P) - R$ 45,00</option>
+                        <option value="55" data-servico-id="escova-medio">Escova Médio (M - ombro) - R$ 55,00</option>
+                        <option value="65" data-servico-id="escova-grande">Escova Grande (G - abaixo ombro) - R$ 65,00</option>
+                        <option value="80" data-servico-id="escova-extra-grande">Escova Extra Grande (abaixo dos ombros) - R$ 80,00</option>
+                        <option value="120" data-servico-id="terapia-capilar-detox-capilar">Terapia capilar detox capilar - R$ 120,00</option>
+                        <option value="150" data-servico-id="massagem-craniana-capilar">Massagem craniana capilar - R$ 150,00</option>
+                        <option value="90" data-servico-id="avaliacao-capilar-anamnese">Avaliação Capilar e anamnese - R$ 90,00</option>
+                        <option value="200" data-servico-id="consultoria-protocolos-casa">Consultoria para ensinar cuidar do cabelos levando um protocolos pra casa - R$ 200,00</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <!-- Produtos do Serviço -->
+            <div id="produtosSection" class="produtos-section" style="display: none;">
+                <h4><span>🧴</span> Produtos Utilizados neste Serviço:</h4>
+                <div id="produtosLista" class="produtos-lista"></div>
+                <div class="total-produtos">
+                    <span>Total dos produtos:</span>
+                    <span id="totalProdutosValor">R$ 0,00</span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group" style="position: relative;">
+                    <label for="data">Data:</label>
+                    <input type="text" id="data" placeholder="Clique para selecionar data" readonly style="cursor: pointer;">
+                    
+                    <!-- Calendário Customizado -->
+                    <div class="calendario-customizado" id="calendarioCustomizado" style="display: none;">
+                        <div class="cal-header">
+                            <button type="button" class="cal-btn-prev" id="calPrev">◀</button>
+                            <h3 id="calMesAno">Dezembro 2024</h3>
+                            <button type="button" class="cal-btn-next" id="calNext">▶</button>
+                        </div>
+                        <div class="cal-dias-semana">
+                            <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div>
+                            <div>Qui</div><div>Sex</div><div>Sáb</div>
+                        </div>
+                        <div id="calDias" class="cal-dias"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="hora">Horário:</label>
+                    <select id="hora">
+                        <option value="">Selecione um horário</option>
+                        <!-- Horários serão carregados dinamicamente -->
+                    </select>
+                </div>
+            </div>
+
+            <!-- Total Geral -->
+            <div class="total-section">
+                <div class="total-item">
+                    <span>Serviço:</span>
+                    <span id="valorServico">R$ 0,00</span>
+                </div>
+                <div class="total-item">
+                    <span>Produtos:</span>
+                    <span id="valorProdutos">R$ 0,00</span>
+                </div>
+                <div class="total-geral">
+                    <span>TOTAL:</span>
+                    <span id="totalGeral">R$ 0,00</span>
+                </div>
+            </div>
+
+            <button id="enviar" class="btn-agendar">
+                <span>✅</span> Confirmar Agendamento
+            </button>
+            
+            <!-- Botão para mostrar planos -->
+            <div style="text-align: center; margin-top: 20px;">
+                <button id="btnVerPlanos" class="btn-planos">
+                    <span>💎</span> Ver Planos e Mensalidades
+                </button>
+            </div>
+        </div>
+
+        <!-- Seção de Planos (inicialmente oculta) -->
+        <div id="planoSection" class="plano-section" style="display: none;">
+            <h2><span>💎</span> Planos & Mensalidades</h2>
+            <div class="plano-cards">
+                <div id="plano_essencial" class="plano-card">
+                    <h3>1️⃣ Pacote Essencial</h3>
+                    <div class="plano-preco">R$ 2.376,00</div>
+                    <ul class="plano-beneficios">
+                        <li>✓ 12 sessões de terapia capilar</li>
+                        <li>✓ Tratamento por etapas: desinflamação, desintoxicação e estimulação</li>
+                        <li>✓ Sessões com relaxamento e cuidado estético do fio</li>
+                        <li>📌 Fitoterápicos adquiridos à parte</li>
+                    </ul>
+                    <button id="essencial" class="plano-btn">Selecionar</button>
+                </div>
+                
+                <div id="plano_completo" class="plano-card destacado">
+                    <div class="plano-badge">MAIS ESCOLHIDO</div>
+                    <h3>2️⃣ Pacote Completo</h3>
+                    <div class="plano-preco">R$ 2.590,00</div>
+                    <ul class="plano-beneficios">
+                        <li>✓ 12 sessões de terapia capilar</li>
+                        <li>✓ Tratamento por etapas bem estruturado</li>
+                        <li>✓ Relaxamento + embelezamento em todas as sessões</li>
+                        <li>✓ Kit fitoterápico Grandha incluso</li>
+                    </ul>
+                    <button id="completo" class="plano-btn destaque">Selecionar</button>
+                </div>
+                
+                <div id="plano_premium" class="plano-card">
+                    <h3>3️⃣ Pacote Premium</h3>
+                    <div class="plano-preco">R$ 2.790,00</div>
+                    <ul class="plano-beneficios">
+                        <li>✓ 12 sessões de terapia capilar</li>
+                        <li>✓ Protocolo completo por etapas</li>
+                        <li>✓ Relaxamento profundo + cuidado estético avançado</li>
+                        <li>✓ Kit fitoterápico Grandha incluso</li>
+                        <li>✓ Acompanhamento mais próximo e ajustes personalizados</li>
+                    </ul>
+                    <button id="premium" class="plano-btn">Selecionar</button>
+                </div>
+            </div>
+            
+            <!-- Cronograma Terapêutico -->
+            <div style="margin-top: 40px;">
+                <h3 style="color: #4caf50; font-size: 1.3rem; margin-bottom: 20px; text-align: center;">
+                    📦 PACOTE – CRONOGRAMA TERAPÊUTICO (5 SESSÕES)
+                </h3>
+                <p style="color: #aaa; text-align: center; margin-bottom: 25px; font-size: 0.95rem;">
+                    Estrutura dos 5 encontros (igual para todos):<br>
+                    ✓ 4 sessões de tratamento capilar terapêutico<br>
+                    ✓ 1 sessão final de cuidado profundo com mimo terapêutico + finalização
+                </p>
+                <div class="plano-cards">
+                    <div id="plano_cronograma_essencia" class="plano-card">
+                        <h3>🌿 Cronograma Terapêutico Essência</h3>
+                        <div class="plano-preco">R$ 590,00</div>
+                        <ul class="plano-beneficios">
+                            <li>✓ 4 sessões de tratamento capilar</li>
+                            <li>✓ 1 sessão final com massagem craniana + blend de óleos</li>
+                            <li>✓ Finalização terapêutica do fio</li>
+                        </ul>
+                        <button id="cronograma_essencia" class="plano-btn">Selecionar</button>
+                    </div>
+                    
+                    <div id="plano_cronograma_equilibrio" class="plano-card destacado">
+                        <div class="plano-badge">EQUILÍBRIO</div>
+                        <h3>🌿 Cronograma Terapêutico Equilíbrio</h3>
+                        <div class="plano-preco">R$ 690,00</div>
+                        <ul class="plano-beneficios">
+                            <li>✓ 4 sessões de tratamento capilar</li>
+                            <li>✓ 1 sessão final com escalda-pés terapêutico + massagem craniana</li>
+                            <li>✓ Ativos Grandha durante o tratamento</li>
+                            <li>✓ Finalização terapêutica do fio</li>
+                        </ul>
+                        <button id="cronograma_equilibrio" class="plano-btn destaque">Selecionar</button>
+                    </div>
+                    
+                    <div id="plano_cronograma_imersao" class="plano-card">
+                        <h3>🌿 Cronograma Terapêutico Imersão</h3>
+                        <div class="plano-preco">R$ 890,00</div>
+                        <ul class="plano-beneficios">
+                            <li>✓ 4 sessões de tratamento capilar</li>
+                            <li>✓ 1 sessão Spa Color – coloração terapêutica</li>
+                            <li>✓ Tratamento capilar associado à coloração</li>
+                            <li>✓ Escalda-pés terapêutico</li>
+                            <li>✓ Finalização completa do fio</li>
+                        </ul>
+                        <button id="cronograma_imersao" class="plano-btn">Selecionar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup de Notificação -->
+    <div id="popupNotificacao" class="popup-notificacao" style="display: none;">
+        <div class="popup-notificacao-content">
+            <div class="popup-notificacao-icon" id="popupNotificacaoIcon">⚠️</div>
+            <div class="popup-notificacao-title" id="popupNotificacaoTitle">Atenção</div>
+            <div class="popup-notificacao-message" id="popupNotificacaoMessage">Mensagem</div>
+            <div class="popup-notificacao-buttons" id="popupNotificacaoButtons">
+                <button class="popup-notificacao-btn popup-notificacao-btn-primary" id="popupNotificacaoBtnOk">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Login/Cadastro -->
+    <div id="modalLogin" class="modal-overlay" style="display: none;">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3><span>👤</span> Login / Cadastro</h3>
+                <button class="close-modal" id="closeModalLogin">✖</button>
+            </div>
+            <div class="modal-content">
+                <!-- Tabs -->
+                <div class="modal-tabs">
+                    <button class="modal-tab active" id="tabLogin">Entrar</button>
+                    <button class="modal-tab" id="tabCadastro">Cadastrar</button>
+                </div>
+
+                <!-- Formulário de Login -->
+                <div id="formLogin" class="modal-form">
+                    <div class="form-group">
+                        <label for="loginIdentificador">Telefone ou CPF:</label>
+                        <input type="text" id="loginIdentificador" placeholder="(00) 00000-0000 ou 000.000.000-00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginSenha">Senha:</label>
+                        <input type="password" id="loginSenha" placeholder="Digite sua senha" required>
+                    </div>
+                    <button id="btnFazerLogin" class="btn-modal">Entrar</button>
+                </div>
+
+                <!-- Formulário de Cadastro -->
+                <div id="formCadastro" class="modal-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="cadNome">Nome Completo:</label>
+                        <input type="text" id="cadNome" placeholder="Seu nome completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cadTelefone">Telefone:</label>
+                        <input type="tel" id="cadTelefone" placeholder="(00) 00000-0000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cadCpf">CPF:</label>
+                        <input type="text" id="cadCpf" placeholder="000.000.000-00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cadDataNascimento">Data de Nascimento:</label>
+                        <input type="date" id="cadDataNascimento" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cadSenha">Senha:</label>
+                        <input type="password" id="cadSenha" placeholder="Mínimo 6 caracteres" required>
+                    </div>
+                    <button id="btnFazerCadastro" class="btn-modal">Cadastrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/produtos.js"></script>
+    <script type="module" src="js/config.js"></script>
+    <script type="module" src="js/config-horarios.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/pacotes.js"></script>
+    <script type="module">
+        // Importações
+        import { configAgendamento } from "./js/config.js";
+        import { carregarConfigHorarios, gerarHorariosDisponiveis, SERVICOS_DISPONIVEIS } from "./js/config-horarios.js";
+        // Removido: produtos por tratamento não são mais usados
+        import { getUsuarioLogado, fazerLogin, fazerLogout, cadastrarUsuario, estaLogado, ESTRUTURA_PACOTES, PRECOS_PACOTES } from "./js/auth.js";
+        import { getPacotesAtivos, adicionarPacote, usarSessaoPacote, getInfoPacote } from "./js/pacotes.js";
+        import { saveAgendamento, getAgendamentos, getAgendamentosPorTelefone, updateAgendamento } from "./js/firestore.js";
+
+        // Elementos DOM
+        const nomeInput = document.getElementById("nome");
+        const servicoSelect = document.getElementById("servico");
+        const dataInput = document.getElementById("data");
+        const horaSelect = document.getElementById("hora");
+        const btnEnviar = document.getElementById("enviar");
+        const produtosSection = document.getElementById("produtosSection");
+        const produtosLista = document.getElementById("produtosLista");
+        const totalProdutosValor = document.getElementById("totalProdutosValor");
+        const valorServico = document.getElementById("valorServico");
+        const valorProdutos = document.getElementById("valorProdutos");
+        const totalGeral = document.getElementById("totalGeral");
+        
+        // Elementos de Autenticação
+        const btnLogin = document.getElementById("btnLogin");
+        const btnLogout = document.getElementById("btnLogout");
+        const usuarioLogado = document.getElementById("usuarioLogado");
+        const nomeUsuario = document.getElementById("nomeUsuario");
+        const modalLogin = document.getElementById("modalLogin");
+        const closeModalLogin = document.getElementById("closeModalLogin");
+        const tabLogin = document.getElementById("tabLogin");
+        const tabCadastro = document.getElementById("tabCadastro");
+        const formLogin = document.getElementById("formLogin");
+        const formCadastro = document.getElementById("formCadastro");
+        const btnFazerLogin = document.getElementById("btnFazerLogin");
+        const btnFazerCadastro = document.getElementById("btnFazerCadastro");
+        const painelCliente = document.getElementById("painelCliente");
+        const pacotesCliente = document.getElementById("pacotesCliente");
+        
+        // Elementos do Popup de Notificação
+        const popupNotificacao = document.getElementById("popupNotificacao");
+        const popupNotificacaoIcon = document.getElementById("popupNotificacaoIcon");
+        const popupNotificacaoTitle = document.getElementById("popupNotificacaoTitle");
+        const popupNotificacaoMessage = document.getElementById("popupNotificacaoMessage");
+        const popupNotificacaoButtons = document.getElementById("popupNotificacaoButtons");
+        const popupNotificacaoBtnOk = document.getElementById("popupNotificacaoBtnOk");
+
+        // Variáveis
+        let servicoAtual = 0;
+        let produtosAtuais = [];
+        let totalProdutos = 0;
+        let horariosBloqueados = [];
+        let configHorarios = null;
+
+        // Configurar data mínima (hoje)
+        const hoje = new Date();
+
+        let diasBloqueados = [];
+        let dataAtualCalendario = new Date();
+        let dataSelecionadaCalendario = null;
+        
+        // Variáveis de autenticação
+        let usuarioAtual = null;
+        let pacoteSelecionadoParaAgendamento = null;
+        
+        // Elementos do calendário customizado
+        const calDias = document.getElementById('calDias');
+        const calMesAno = document.getElementById('calMesAno');
+        const calPrev = document.getElementById('calPrev');
+        const calNext = document.getElementById('calNext');
+        const calendarioCustomizado = document.getElementById('calendarioCustomizado');
+        
+        // Carregar configurações de horários
+        async function carregarConfigHorariosAtendimento() {
+            try {
+                configHorarios = await carregarConfigHorarios();
+                console.log("Configurações de horários carregadas:", configHorarios);
+            } catch (erro) {
+                console.error("Erro ao carregar configurações de horários:", erro);
+                configHorarios = null;
+            }
+        }
+
+        // Carregar dias bloqueados do localStorage
+        function carregarDiasBloqueados() {
+            try {
+                const stored = localStorage.getItem('dias_bloqueados');
+                diasBloqueados = stored ? JSON.parse(stored) : [];
+            } catch (erro) {
+                console.error("Erro ao carregar dias bloqueados:", erro);
+                diasBloqueados = [];
+            }
+        }
+
+        // Carregar horários bloqueados do localStorage
+        function carregarHorariosBloqueados() {
+            try {
+                const stored = localStorage.getItem('horariosBloqueados');
+                horariosBloqueados = stored ? JSON.parse(stored) : [];
+            } catch (erro) {
+                console.error("Erro ao carregar horários bloqueados:", erro);
+                horariosBloqueados = [];
+            }
+        }
+
+        // Inicializar
+        (async () => {
+            await carregarConfigHorariosAtendimento();
+            carregarDiasBloqueados();
+            carregarHorariosBloqueados();
+            atualizarValores();
+            // Não renderizar calendário na inicialização, apenas quando abrir
+        })();
+        
+        // Renderizar calendário customizado
+        async function renderizarCalendario() {
+            if (!calDias || !calMesAno) {
+                console.warn('Elementos do calendário não encontrados');
+                return;
+            }
+            
+            try {
+                // Carregar configurações se ainda não carregadas
+                if (!configHorarios) {
+                    await carregarConfigHorariosAtendimento();
+                }
+                
+                calDias.innerHTML = '';
+                const ano = dataAtualCalendario.getFullYear();
+                const mes = dataAtualCalendario.getMonth();
+                const primeiroDia = new Date(ano, mes, 1).getDay();
+                const ultimoDia = new Date(ano, mes + 1, 0).getDate();
+                
+                // Atualizar título do mês
+                const meses = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 
+                              'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+                calMesAno.textContent = `${meses[mes]} ${ano}`;
+                
+                // Espaços vazios no início
+                for (let i = 0; i < primeiroDia; i++) {
+                    const div = document.createElement('div');
+                    div.className = 'cal-dia cal-dia-vazio';
+                    calDias.appendChild(div);
+                }
+                
+                // Dias do mês
+                const hojeStr = hoje.toISOString().split('T')[0];
+                for (let dia = 1; dia <= ultimoDia; dia++) {
+                    const div = document.createElement('div');
+                    const dataFormatada = `${ano}-${String(mes + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+                    // Criar data usando o construtor local para evitar problemas de fuso horário
+                    const dataDia = new Date(ano, mes, dia);
+                    const diaSemana = dataDia.getDay();
+                    const diaNome = configAgendamento.diasDaSemana[diaSemana];
+                    
+                    div.textContent = dia;
+                    div.className = 'cal-dia cal-dia-disponivel';
+                    
+                    // Verificar se o dia está ativo nas configurações
+                    const configDia = configHorarios?.[diaNome];
+                    const diaEstaAtivo = configDia && configDia.ativo;
+                    
+                    // Verificar se é passado
+                    if (dataFormatada < hojeStr) {
+                        div.classList.add('cal-dia-passado');
+                    }
+                    // Verificar se está bloqueado
+                    else if (diasBloqueados.includes(dataFormatada)) {
+                        div.classList.add('cal-dia-bloqueado');
+                        // O número fica escondido pelo CSS, o X aparece via ::after
+                    }
+                    // Verificar se o dia não está disponível para atendimento
+                    else if (!diaEstaAtivo) {
+                        div.classList.add('cal-dia-indisponivel');
+                        div.title = 'Dia não disponível para agendamento';
+                    }
+                    // Verificar se está selecionado
+                    else if (dataSelecionadaCalendario === dataFormatada) {
+                        div.classList.add('cal-dia-selecionado');
+                    }
+                    
+                    // Adicionar evento de clique (apenas para dias disponíveis e ativos)
+                    if (!diasBloqueados.includes(dataFormatada) && 
+                        dataFormatada >= hojeStr && 
+                        diaEstaAtivo) {
+                        div.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            dataSelecionadaCalendario = dataFormatada;
+                            // Formatar data para exibição DD/MM/YYYY
+                            const [anoSel, mesSel, diaSel] = dataFormatada.split('-');
+                            if (dataInput) dataInput.value = `${diaSel}/${mesSel}/${anoSel}`;
+                            atualizarHorariosDisponiveis();
+                            // Esconder calendário após seleção
+                            if (calendarioCustomizado) {
+                                calendarioCustomizado.style.display = 'none';
+                            }
+                        });
+                    }
+                    
+                    calDias.appendChild(div);
+                }
+            } catch (erro) {
+                console.error('Erro ao renderizar calendário:', erro);
+            }
+        }
+        
+        // Navegação do calendário
+        if (calPrev) {
+            calPrev.addEventListener('click', async (e) => {
+                e.stopPropagation();
+                dataAtualCalendario.setMonth(dataAtualCalendario.getMonth() - 1);
+                await renderizarCalendario();
+            });
+        }
+        
+        if (calNext) {
+            calNext.addEventListener('click', async (e) => {
+                e.stopPropagation();
+                dataAtualCalendario.setMonth(dataAtualCalendario.getMonth() + 1);
+                await renderizarCalendario();
+            });
+        }
+
+        // Mostrar/esconder calendário ao clicar no input
+        if (dataInput) {
+            dataInput.addEventListener("click", async (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (calendarioCustomizado) {
+                    const isVisible = calendarioCustomizado.style.display !== 'none';
+                    calendarioCustomizado.style.display = isVisible ? 'none' : 'block';
+                    if (!isVisible) {
+                        await renderizarCalendario();
+                    }
+                }
+            });
+        }
+        
+        // Esconder calendário ao clicar fora dele
+        document.addEventListener('click', (e) => {
+            if (calendarioCustomizado && 
+                !calendarioCustomizado.contains(e.target) && 
+                e.target !== dataInput) {
+                calendarioCustomizado.style.display = 'none';
+            }
+        });
+        
+        // Atualizar calendário quando dias bloqueados mudarem
+        async function atualizarCalendarioSeNecessario() {
+            carregarDiasBloqueados();
+            await renderizarCalendario();
+        }
+
+        // Atualizar serviço (sem produtos por tratamento)
+        servicoSelect.addEventListener("change", () => {
+            servicoAtual = parseInt(servicoSelect.value) || 0;
+            
+            // Esconder seção de produtos
+            produtosSection.style.display = 'none';
+            produtosAtuais = [];
+            totalProdutos = 0;
+            
+            atualizarValores();
+        });
+
+        // Função removida: produtos por tratamento não são mais usados
+
+        // Atualizar todos os valores
+        function atualizarValores() {
+            valorServico.textContent = `R$ ${servicoAtual.toFixed(2)}`;
+            valorProdutos.textContent = `R$ ${totalProdutos.toFixed(2)}`;
+            
+            const total = servicoAtual + totalProdutos;
+            totalGeral.textContent = `R$ ${total.toFixed(2)}`;
+        }
+
+        // Converter horário HH:MM para minutos
+        function horarioParaMinutos(horario) {
+            const [hora, min] = horario.split(':').map(Number);
+            return hora * 60 + min;
+        }
+        
+        // Verificar se há conflito de horário considerando a duração
+        function verificarConflitoHorario(data, hora) {
+            try {
+                // Obter duração configurada para este dia
+                // Converter data de YYYY-MM-DD para objeto Date local
+                const partesData = data.split('-');
+                let diaSemana = 0;
+                if (partesData.length === 3) {
+                    const ano = parseInt(partesData[0]);
+                    const mes = parseInt(partesData[1]) - 1; // mes - 1 porque Date usa 0-11
+                    const dia = parseInt(partesData[2]);
+                    const dataObj = new Date(ano, mes, dia);
+                    diaSemana = dataObj.getDay();
+                }
+                const diaNome = configAgendamento.diasDaSemana[diaSemana];
+                const configDia = configHorarios?.[diaNome];
+                const duracaoPadrao = configDia?.duracao || 60;
+                
+                // Buscar agendamentos do localStorage
+                const stored = localStorage.getItem('agendamentos');
+                const agendamentosExistentes = stored ? JSON.parse(stored) : [];
+                
+                const horarioInicioMinutos = horarioParaMinutos(hora);
+                const horarioFimMinutos = horarioInicioMinutos + duracaoPadrao;
+                
+                let temConflito = false;
+                agendamentosExistentes.forEach(agendamento => {
+                    if (agendamento.data === data && (agendamento.status === "confirmado" || agendamento.status === "pendente")) {
+                        const agendHora = horarioParaMinutos(agendamento.hora);
+                        const agendFim = agendHora + duracaoPadrao;
+                        
+                        // Verificar sobreposição
+                        if (horarioInicioMinutos < agendFim && horarioFimMinutos > agendHora) {
+                            temConflito = true;
+                        }
+                    }
+                });
+                
+                return temConflito;
+            } catch (erro) {
+                console.error("Erro ao verificar conflito:", erro);
+                return false;
+            }
+        }
+        
+        // Função para filtrar serviços disponíveis baseado na configuração do dia
+        function filtrarServicosDisponiveis(configDia) {
+            const options = servicoSelect.querySelectorAll('option[data-servico-id]');
+            
+            // Se não houver configuração válida ou se servicosDisponiveis estiver vazio, mostrar todos os serviços
+            if (!configDia || !configDia.ativo || !configDia.servicosDisponiveis || 
+                !Array.isArray(configDia.servicosDisponiveis) || configDia.servicosDisponiveis.length === 0) {
+                options.forEach(option => option.style.display = '');
+                return;
+            }
+            
+            const servicosPermitidos = configDia.servicosDisponiveis;
+            
+            options.forEach(option => {
+                const servicoId = option.getAttribute('data-servico-id');
+                if (servicosPermitidos.includes(servicoId)) {
+                    option.style.display = '';
+                } else {
+                    option.style.display = 'none';
+                    // Se a opção estava selecionada e não está mais disponível, resetar
+                    if (option.selected) {
+                        servicoSelect.value = '0';
+                        servicoAtual = 0;
+                        atualizarValores();
+                    }
+                }
+            });
+        }
+        
+        // Atualizar horários disponíveis
+        async function atualizarHorariosDisponiveis() {
+            // Usar dataSelecionadaCalendario que está no formato YYYY-MM-DD
+            const dataSelecionada = dataSelecionadaCalendario;
+            if (!dataSelecionada) return;
+            
+            // Limpar opções
+            horaSelect.innerHTML = '<option value="">Carregando horários...</option>';
+            
+            // Carregar configurações se ainda não carregadas
+            if (!configHorarios) {
+                await carregarConfigHorariosAtendimento();
+            }
+            
+            // Carregar bloqueios
+            carregarHorariosBloqueados();
+            
+            // Converter data de YYYY-MM-DD para objeto Date local
+            const [ano, mes, dia] = dataSelecionada.split('-').map(Number);
+            const dataObj = new Date(ano, mes - 1, dia); // mes - 1 porque Date usa 0-11
+            const diaSemana = dataObj.getDay();
+            const diaNome = configAgendamento.diasDaSemana[diaSemana];
+            const configDia = configHorarios?.[diaNome];
+            
+            // Verificar se o dia está ativo
+            if (!configDia || !configDia.ativo) {
+                horaSelect.innerHTML = '<option value="">Dia não disponível para agendamento</option>';
+                // Ocultar todos os serviços se o dia não estiver ativo
+                const options = servicoSelect.querySelectorAll('option[data-servico-id]');
+                options.forEach(option => option.style.display = 'none');
+                return;
+            }
+            
+            // Filtrar serviços disponíveis para este dia
+            filtrarServicosDisponiveis(configDia);
+            
+            // Gerar horários disponíveis baseado na configuração
+            const horariosPermitidos = gerarHorariosDisponiveis(configDia);
+            
+            // Limpar opções
+            horaSelect.innerHTML = '<option value="">Selecione um horário</option>';
+            
+            // Carregar agendamentos existentes do Firestore para verificar conflitos
+            let agendamentosExistentes = [];
+            try {
+                const todosAgendamentos = await getAgendamentos();
+                agendamentosExistentes = todosAgendamentos.filter(a => 
+                    a.data === dataSelecionada && 
+                    (a.status === "confirmado" || a.status === "pendente")
+                );
+            } catch (erro) {
+                console.error("Erro ao carregar agendamentos:", erro);
+            }
+            
+            const duracaoMinutos = configDia.duracao || 60;
+            
+            // Adicionar horários disponíveis
+            for (const hora of horariosPermitidos) {
+                // Verificar se está bloqueado manualmente
+                const estaBloqueado = horariosBloqueados.some(block => 
+                    block.data === dataSelecionada && block.hora === hora
+                );
+                
+                if (estaBloqueado) continue;
+                
+                // Verificar conflito com agendamentos existentes
+                const horarioInicioMinutos = horarioParaMinutos(hora);
+                const horarioFimMinutos = horarioInicioMinutos + duracaoMinutos;
+                
+                let temConflito = false;
+                for (const agend of agendamentosExistentes) {
+                    const agendHora = horarioParaMinutos(agend.hora);
+                    const agendFim = agendHora + duracaoMinutos;
+                    
+                    // Verificar sobreposição
+                    if (horarioInicioMinutos < agendFim && horarioFimMinutos > agendHora) {
+                        temConflito = true;
+                        break;
+                    }
+                }
+                
+                if (!temConflito) {
+                    const option = document.createElement('option');
+                    option.value = hora;
+                    option.textContent = hora;
+                    horaSelect.appendChild(option);
+                }
+            }
+            
+            // Se não houver horários disponíveis
+            if (horaSelect.options.length === 1) {
+                horaSelect.innerHTML = '<option value="">Nenhum horário disponível</option>';
+            }
+        }
+
+        // Validar agendamento
+        function validarAgendamento() {
+            const nome = nomeInput.value.trim();
+            const servico = servicoSelect.value;
+            // Converter data do formato DD/MM/YYYY para YYYY-MM-DD se necessário
+            let data = dataSelecionadaCalendario;
+            if (!data && dataInput.value) {
+                const partes = dataInput.value.split('/');
+                if (partes.length === 3) {
+                    data = `${partes[2]}-${partes[1]}-${partes[0]}`;
+                } else {
+                    data = dataInput.value;
+                }
+            }
+            const hora = horaSelect.value;
+            
+            if (!nome) {
+                alert("Por favor, informe seu nome completo.");
+                nomeInput.focus();
+                return false;
+            }
+            
+            // Verificar se está usando pacote - se sim, não precisa validar serviço
+            const usandoPacote = usuarioAtual && pacoteSelecionadoParaAgendamento;
+            if (!usandoPacote && (servico === "0" || servico === "")) {
+                alert("Por favor, selecione um serviço.");
+                servicoSelect.focus();
+                return false;
+            }
+            
+            if (!data) {
+                alert("Por favor, selecione uma data.");
+                dataInput.focus();
+                return false;
+            }
+            
+            if (!hora) {
+                alert("Por favor, selecione um horário disponível.");
+                horaSelect.focus();
+                return false;
+            }
+            
+            // Validar data não passada
+            const dataAgendada = new Date(`${data}T${hora}`);
+            const agora = new Date();
+            
+            if (dataAgendada < agora) {
+                alert("Não é possível agendar para uma data/hora passada.");
+                return false;
+            }
+            
+            // Validar se o dia está ativo nas configurações
+            // Converter data de YYYY-MM-DD para objeto Date local
+            const partesData = data.split('-');
+            let configDia = null;
+            if (partesData.length === 3) {
+                const ano = parseInt(partesData[0]);
+                const mes = parseInt(partesData[1]) - 1; // mes - 1 porque Date usa 0-11
+                const dia = parseInt(partesData[2]);
+                const dataObj = new Date(ano, mes, dia);
+                const diaSemana = dataObj.getDay();
+                const diaNome = configAgendamento.diasDaSemana[diaSemana];
+                configDia = configHorarios?.[diaNome];
+                
+                if (!configDia || !configDia.ativo) {
+                    alert("Este dia não está disponível para agendamento.");
+                    return false;
+                }
+            }
+            
+            // Verificar conflito de horário antes de agendar (síncrono não funciona mais)
+            // A verificação será feita no servidor, então não bloqueamos aqui
+            
+            return true;
+        }
+
+        // Enviar agendamento
+        btnEnviar.addEventListener("click", async () => {
+            if (!validarAgendamento()) return;
+            
+            // Verificar se usuário está logado e tem pacote ativo
+            let usarPacote = false;
+            let pacoteId = null;
+            
+            if (usuarioAtual) {
+                const pacotes = await getPacotesAtivos(usuarioAtual.telefone);
+                if (pacotes.length > 0 && pacoteSelecionadoParaAgendamento) {
+                    usarPacote = true;
+                    pacoteId = pacoteSelecionadoParaAgendamento;
+                } else if (pacotes.length === 1) {
+                    // Se tiver apenas um pacote, usar automaticamente
+                    usarPacote = true;
+                    pacoteId = pacotes[0].id;
+                }
+            }
+            
+            const agendamento = {
+                cliente: nomeInput.value.trim(),
+                tratamento: servicoSelect.options[servicoSelect.selectedIndex].text,
+                valorServico: usarPacote ? 0 : servicoAtual,
+                valorProdutos: 0,
+                valorTotal: usarPacote ? 0 : servicoAtual,
+                data: dataSelecionadaCalendario || dataInput.value,
+                hora: horaSelect.value,
+                status: "confirmado",
+                criadoEm: new Date().toISOString(),
+                atualizadoEm: new Date().toISOString(),
+                usarPacote: usarPacote,
+                pacoteId: pacoteId || null,
+                telefoneCliente: usuarioAtual ? usuarioAtual.telefone : null
+            };
+            
+            try {
+                // Salvar no Firestore primeiro para obter o ID
+                const agendamentoId = await saveAgendamento(agendamento);
+                
+                // Se usar pacote, descontar sessão
+                if (usarPacote && pacoteId && usuarioAtual) {
+                    const resultado = await usarSessaoPacote(usuarioAtual.telefone, pacoteId, agendamentoId);
+                    if (!resultado.sucesso) {
+                        alert(`❌ ${resultado.erro}`);
+                        return;
+                    }
+                    // Atualizar agendamento com nome do pacote
+                    agendamento.pacoteNome = resultado.pacote.nome;
+                    agendamento.id = agendamentoId;
+                    await saveAgendamento(agendamento);
+                }
+                
+                // Sucesso
+                if (usarPacote) {
+                    alert("✅ Agendamento realizado com sucesso usando seu pacote!");
+                } else {
+                    alert("✅ Agendamento realizado com sucesso!");
+                }
+                
+                // Atualizar interface do cliente se logado
+                if (usuarioAtual) {
+                    await atualizarInterfaceLogin();
+                    await carregarAgendamentosCliente();
+                }
+                
+                // Limpar formulário
+                nomeInput.value = "";
+                servicoSelect.value = "0";
+                dataInput.value = "";
+                dataSelecionadaCalendario = null;
+                if (calendarioCustomizado) {
+                    calendarioCustomizado.style.display = 'none';
+                }
+                horaSelect.innerHTML = '<option value="">Selecione um horário</option>';
+                produtosSection.style.display = "none";
+                produtosAtuais = [];
+                totalProdutos = 0;
+                pacoteSelecionadoParaAgendamento = null;
+                atualizarValores();
+                
+                // Focar no nome
+                nomeInput.focus();
+                
+            } catch (erro) {
+                console.error("Erro ao enviar agendamento:", erro);
+                alert("❌ Erro ao enviar agendamento. Tente novamente.");
+            }
+        });
+
+        // Funções dos planos removidas - planos só disponíveis quando cliente tem pacote e agenda pelo botão
+
+        // ===== FUNÇÃO PARA MOSTRAR POPUP DE NOTIFICAÇÃO =====
+        function mostrarPopupNotificacao(titulo, mensagem, icone = '⚠️', callbackOk = null) {
+            if (!popupNotificacao || !popupNotificacaoTitle || !popupNotificacaoMessage || !popupNotificacaoIcon) return;
+            
+            popupNotificacaoTitle.textContent = titulo;
+            popupNotificacaoMessage.textContent = mensagem;
+            popupNotificacaoIcon.textContent = icone;
+            
+            // Limpar botões anteriores
+            popupNotificacaoButtons.innerHTML = '';
+            
+            // Criar botão OK
+            const btnOk = document.createElement('button');
+            btnOk.className = 'popup-notificacao-btn popup-notificacao-btn-primary';
+            btnOk.textContent = 'OK';
+            btnOk.addEventListener('click', () => {
+                popupNotificacao.style.display = 'none';
+                if (callbackOk) callbackOk();
+            });
+            popupNotificacaoButtons.appendChild(btnOk);
+            
+            // Mostrar popup
+            popupNotificacao.style.display = 'flex';
+        }
+        
+        // Fechar popup ao clicar fora
+        if (popupNotificacao) {
+            popupNotificacao.addEventListener('click', (e) => {
+                if (e.target === popupNotificacao) {
+                    popupNotificacao.style.display = 'none';
+                }
+            });
+        }
+
+        // Toggle mostrar/esconder planos
+        const btnVerPlanosEl = document.getElementById("btnVerPlanos");
+        const planoSectionEl = document.getElementById("planoSection");
+        if (btnVerPlanosEl && planoSectionEl) {
+            btnVerPlanosEl.addEventListener("click", () => {
+                const isVisible = planoSectionEl.style.display !== "none";
+                planoSectionEl.style.display = isVisible ? "none" : "block";
+                btnVerPlanosEl.innerHTML = isVisible 
+                    ? '<span>💎</span> Ver Planos e Mensalidades'
+                    : '<span>✖️</span> Fechar Planos';
+                
+                // Scroll suave para a seção de planos quando abrir
+                if (!isVisible) {
+                    setTimeout(() => {
+                        planoSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 100);
+                }
+            });
+        } else {
+            console.error("Erro: btnVerPlanos ou planoSection não encontrados", { btnVerPlanosEl, planoSectionEl });
+        }
+
+        // Funções dos planos
+        const essencial = document.getElementById("essencial");
+        if (essencial) {
+            essencial.addEventListener("click", () => {
+                comprarPacote("essencial");
+            });
+        }
+        
+        const completo = document.getElementById("completo");
+        if (completo) {
+            completo.addEventListener("click", () => {
+                comprarPacote("completo");
+            });
+        }
+        
+        const premium = document.getElementById("premium");
+        if (premium) {
+            premium.addEventListener("click", () => {
+                comprarPacote("premium");
+            });
+        }
+        
+        // Botões do Cronograma Terapêutico
+        const cronogramaEssencia = document.getElementById("cronograma_essencia");
+        if (cronogramaEssencia) {
+            cronogramaEssencia.addEventListener("click", () => {
+                comprarPacote("cronograma_essencia");
+            });
+        }
+        
+        const cronogramaEquilibrio = document.getElementById("cronograma_equilibrio");
+        if (cronogramaEquilibrio) {
+            cronogramaEquilibrio.addEventListener("click", () => {
+                comprarPacote("cronograma_equilibrio");
+            });
+        }
+        
+        const cronogramaImersao = document.getElementById("cronograma_imersao");
+        if (cronogramaImersao) {
+            cronogramaImersao.addEventListener("click", () => {
+                comprarPacote("cronograma_imersao");
+            });
+        }
+
+        // Função para comprar/vincular pacote
+        async function comprarPacote(tipoPacote) {
+            // Verificar se usuário está logado
+            if (!usuarioAtual) {
+                mostrarPopupNotificacao(
+                    'Login Necessário',
+                    'Por favor, faça login ou cadastre-se para adquirir um pacote.\n\nVocê precisa estar logado para comprar e gerenciar seus pacotes.',
+                    '👤',
+                    () => {
+                        if (modalLogin) modalLogin.style.display = 'flex';
+                    }
+                );
+                return;
+            }
+            
+            // Confirmar compra
+            const pacoteInfo = ESTRUTURA_PACOTES[tipoPacote];
+            const valor = PRECOS_PACOTES[tipoPacote];
+            const confirmacao = confirm(
+                `Deseja adquirir o ${pacoteInfo.nome}?\n\n` +
+                `Valor: R$ ${valor.toFixed(2)}\n` +
+                `Sessões: ${pacoteInfo.sessoes}\n\n` +
+                `💡 Por favor, acerte o pagamento diretamente com a Angela para confirmar a compra do pacote.`
+            );
+            
+            if (!confirmacao) return;
+            
+            // Adicionar pacote ao cliente
+            const resultado = await adicionarPacote(usuarioAtual.telefone, tipoPacote, ESTRUTURA_PACOTES, PRECOS_PACOTES);
+            
+            if (resultado.sucesso) {
+                alert(`✅ ${pacoteInfo.nome} adquirido com sucesso!\n\nVocê agora tem ${pacoteInfo.sessoes} sessões disponíveis.`);
+                
+                // Atualizar interface
+                await atualizarInterfaceLogin();
+                
+                // Fechar seção de planos
+                const planoSectionClose = document.getElementById("planoSection");
+                const btnVerPlanosClose = document.getElementById("btnVerPlanos");
+                if (planoSectionClose) planoSectionClose.style.display = 'none';
+                if (btnVerPlanosClose) btnVerPlanosClose.innerHTML = '<span>💎</span> Ver Planos e Mensalidades';
+            } else {
+                alert(`❌ ${resultado.erro}`);
+            }
+        }
+
+        // ===== SISTEMA DE AUTENTICAÇÃO =====
+        
+        // Atualizar interface baseado no estado de login
+        async function atualizarInterfaceLogin() {
+            usuarioAtual = await getUsuarioLogado();
+            
+            if (usuarioAtual) {
+                // Usuário logado
+                if (btnLogin) btnLogin.style.display = 'none';
+                if (usuarioLogado) usuarioLogado.style.display = 'block';
+                if (nomeUsuario) nomeUsuario.textContent = usuarioAtual.nome;
+                if (painelCliente) painelCliente.style.display = 'block';
+                
+                // Preencher nome automaticamente
+                if (nomeInput) nomeInput.value = usuarioAtual.nome;
+                
+                // Carregar pacotes do cliente
+                await carregarPacotesCliente();
+                
+                // Carregar agendamentos do cliente
+                await carregarAgendamentosCliente();
+            } else {
+                // Usuário não logado
+                if (btnLogin) btnLogin.style.display = 'inline-flex';
+                if (usuarioLogado) usuarioLogado.style.display = 'none';
+                if (painelCliente) painelCliente.style.display = 'none';
+            }
+        }
+        
+        // Carregar pacotes do cliente
+        async function carregarPacotesCliente() {
+            if (!usuarioAtual || !pacotesCliente) return;
+            
+            const pacotes = await getPacotesAtivos(usuarioAtual.telefone);
+            
+            if (pacotes.length === 0) {
+                pacotesCliente.innerHTML = '<p style="color: #aaa; text-align: center; padding: 20px;">Você ainda não possui pacotes ativos.</p>';
+                return;
+            }
+            
+            let html = '';
+            pacotes.forEach(pacote => {
+                const porcentagem = ((pacote.sessoesRestantes / pacote.sessoesTotais) * 100).toFixed(0);
+                const podeAgendar = pacote.ativo && pacote.sessoesRestantes > 0;
+                html += `
+                    <div class="pacote-card">
+                        <div class="pacote-header">
+                            <div class="pacote-nome">${pacote.nome}</div>
+                            <span class="pacote-status ${pacote.ativo ? 'ativo' : 'esgotado'}">
+                                ${pacote.ativo ? '✓ Ativo' : '✗ Esgotado'}
+                            </span>
+                        </div>
+                        <div class="pacote-info">
+                            <div class="pacote-info-item">
+                                <div class="pacote-info-label">Sessões Restantes</div>
+                                <div class="pacote-info-value">${pacote.sessoesRestantes}</div>
+                            </div>
+                            <div class="pacote-info-item">
+                                <div class="pacote-info-label">Sessões Usadas</div>
+                                <div class="pacote-info-value" style="color: #aaa;">${pacote.sessoesUsadas}</div>
+                            </div>
+                            <div class="pacote-info-item">
+                                <div class="pacote-info-label">Total</div>
+                                <div class="pacote-info-value" style="color: #aaa;">${pacote.sessoesTotais}</div>
+                            </div>
+                            <div class="pacote-info-item">
+                                <div class="pacote-info-label">Progresso</div>
+                                <div class="pacote-info-value" style="color: #4caf50;">${porcentagem}%</div>
+                            </div>
+                        </div>
+                        ${podeAgendar ? `
+                        <div class="pacote-acoes">
+                            <button class="btn-agendar-pacote" onclick="iniciarAgendamentoPacote('${pacote.id}', '${pacote.nome}')">
+                                <span>📅</span> Agendar Sessão
+                            </button>
+                        </div>
+                        ` : `
+                        <div class="pacote-acoes">
+                            <button class="btn-agendar-pacote" disabled style="opacity: 0.5; cursor: not-allowed;">
+                                <span>📅</span> Sem sessões disponíveis
+                            </button>
+                        </div>
+                        `}
+                    </div>
+                `;
+            });
+            
+            pacotesCliente.innerHTML = html;
+        }
+        
+        // Carregar agendamentos do cliente
+        async function carregarAgendamentosCliente() {
+            const agendamentosCliente = document.getElementById("agendamentosCliente");
+            if (!usuarioAtual || !agendamentosCliente) return;
+            
+            try {
+                const agendamentos = await getAgendamentosPorTelefone(usuarioAtual.telefone);
+                
+                // Filtrar apenas agendamentos confirmados ou pendentes (não cancelados ou concluídos)
+                const agendamentosAtivos = agendamentos.filter(ag => 
+                    ag.status === 'confirmado' || ag.status === 'pendente'
+                );
+                
+                // Ordenar por data e hora (mais próximos primeiro)
+                agendamentosAtivos.sort((a, b) => {
+                    const dataA = new Date(a.data + ' ' + a.hora);
+                    const dataB = new Date(b.data + ' ' + b.hora);
+                    return dataA - dataB;
+                });
+                
+                if (agendamentosAtivos.length === 0) {
+                    agendamentosCliente.innerHTML = '<p style="color: #aaa; text-align: center; padding: 20px;">Você ainda não possui agendamentos.</p>';
+                    return;
+                }
+                
+                let html = '';
+                agendamentosAtivos.forEach(agendamento => {
+                    // Formatar data (assumindo formato YYYY-MM-DD)
+                    let dataFormatadaCapitalizada = '';
+                    try {
+                        const partesData = agendamento.data.split('-');
+                        if (partesData.length === 3) {
+                            const dataObj = new Date(partesData[0], partesData[1] - 1, partesData[2]);
+                            const dataFormatada = dataObj.toLocaleDateString('pt-BR', { 
+                                weekday: 'long', 
+                                year: 'numeric', 
+                                month: 'long', 
+                                day: 'numeric' 
+                            });
+                            // Capitalizar primeira letra
+                            dataFormatadaCapitalizada = dataFormatada.charAt(0).toUpperCase() + dataFormatada.slice(1);
+                        } else {
+                            dataFormatadaCapitalizada = agendamento.data;
+                        }
+                    } catch (e) {
+                        dataFormatadaCapitalizada = agendamento.data;
+                    }
+                    
+                    html += `
+                        <div class="agendamento-card" style="background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+                                <div>
+                                    <div style="font-weight: 600; font-size: 18px; color: #333; margin-bottom: 5px;">
+                                        ${agendamento.tratamento}
+                                    </div>
+                                    <div style="color: #666; font-size: 14px; margin-bottom: 3px;">
+                                        📅 ${dataFormatadaCapitalizada}
+                                    </div>
+                                    <div style="color: #666; font-size: 14px;">
+                                        🕐 ${agendamento.hora}
+                                    </div>
+                                </div>
+                                <span style="background: ${agendamento.status === 'confirmado' ? '#4caf50' : '#ff9800'}; color: white; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">
+                                    ${agendamento.status === 'confirmado' ? 'Confirmado' : 'Pendente'}
+                                </span>
+                            </div>
+                            ${agendamento.usarPacote && agendamento.pacoteNome ? `
+                                <div style="background: #e3f2fd; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 14px; color: #1976d2;">
+                                    💎 Usando pacote: ${agendamento.pacoteNome}
+                                </div>
+                            ` : ''}
+                            <button class="btn-cancelar-agendamento" onclick="cancelarAgendamento('${agendamento.id}')" style="width: 100%; background: #f44336; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px;">
+                                ❌ Cancelar Agendamento
+                            </button>
+                        </div>
+                    `;
+                });
+                
+                agendamentosCliente.innerHTML = html;
+            } catch (erro) {
+                console.error("Erro ao carregar agendamentos:", erro);
+                agendamentosCliente.innerHTML = '<p style="color: #f44336; text-align: center; padding: 20px;">Erro ao carregar agendamentos. Tente novamente.</p>';
+            }
+        }
+        
+        // Função para cancelar agendamento
+        window.cancelarAgendamento = async function(agendamentoId) {
+            if (!confirm('Tem certeza que deseja cancelar este agendamento?')) {
+                return;
+            }
+            
+            try {
+                await updateAgendamento(agendamentoId, { 
+                    status: 'cancelado',
+                    atualizadoEm: new Date().toISOString()
+                });
+                
+                alert('✅ Agendamento cancelado com sucesso!');
+                
+                // Recarregar agendamentos
+                await carregarAgendamentosCliente();
+            } catch (erro) {
+                console.error("Erro ao cancelar agendamento:", erro);
+                alert('❌ Erro ao cancelar agendamento. Tente novamente.');
+            }
+        }
+        
+        // Função para iniciar agendamento com pacote
+        window.iniciarAgendamentoPacote = async function(pacoteId, pacoteNome) {
+            if (!usuarioAtual) {
+                mostrarPopupNotificacao(
+                    'Login Necessário',
+                    'Por favor, faça login para agendar uma sessão.',
+                    '👤',
+                    () => {
+                        if (modalLogin) modalLogin.style.display = 'flex';
+                    }
+                );
+                return;
+            }
+            
+            // Verificar se o pacote ainda está ativo
+            const pacotes = await getPacotesAtivos(usuarioAtual.telefone);
+            const pacote = pacotes.find(p => p.id === pacoteId);
+            
+            if (!pacote || !pacote.ativo || pacote.sessoesRestantes <= 0) {
+                mostrarPopupNotificacao(
+                    'Pacote Indisponível',
+                    'Este pacote não possui sessões disponíveis.',
+                    '⚠️'
+                );
+                await carregarPacotesCliente();
+                return;
+            }
+            
+            // Preencher formulário automaticamente
+            if (nomeInput) nomeInput.value = usuarioAtual.nome;
+            
+            // Preencher campo "Serviço Desejado" com o nome do pacote
+            if (servicoSelect) {
+                // Criar uma opção temporária com o nome do pacote se não existir
+                let encontrou = false;
+                for (let i = 0; i < servicoSelect.options.length; i++) {
+                    const option = servicoSelect.options[i];
+                    if (option.text === pacoteNome) {
+                        servicoSelect.value = option.value;
+                        servicoAtual = parseInt(option.value) || 0;
+                        encontrou = true;
+                        break;
+                    }
+                }
+                
+                // Se não encontrou, adicionar opção temporária com o nome do pacote
+                if (!encontrou) {
+                    const novaOpcao = document.createElement('option');
+                    novaOpcao.value = '0'; // Valor 0 indica que será usado o pacote
+                    novaOpcao.text = pacoteNome;
+                    novaOpcao.selected = true;
+                    servicoSelect.appendChild(novaOpcao);
+                    servicoAtual = 0; // Valor será 0 porque o pacote cobre o serviço
+                }
+            }
+            
+            // Marcar que será usado o pacote
+            pacoteSelecionadoParaAgendamento = pacoteId;
+            
+            // Mostrar mensagem
+            mostrarPopupNotificacao(
+                'Pacote Selecionado',
+                `Você está agendando com o ${pacoteNome}.\n\nSelecione a data e horário desejados abaixo.`,
+                '💎'
+            );
+            
+            // Scroll para o formulário
+            const formSection = document.querySelector('.form-section');
+            if (formSection) {
+                formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        };
+        
+        // Abrir modal de login
+        const btnLoginEl = document.getElementById("btnLogin");
+        const modalLoginEl = document.getElementById("modalLogin");
+        if (btnLoginEl && modalLoginEl) {
+            btnLoginEl.addEventListener('click', () => {
+                modalLoginEl.style.display = 'flex';
+            });
+        } else {
+            console.error("Erro: btnLogin ou modalLogin não encontrados", { btnLoginEl, modalLoginEl });
+        }
+        
+        // Fechar modal de login
+        const closeModalLoginEl = document.getElementById("closeModalLogin");
+        const modalLoginElClose = document.getElementById("modalLogin");
+        if (closeModalLoginEl && modalLoginElClose) {
+            closeModalLoginEl.addEventListener('click', () => {
+                modalLoginElClose.style.display = 'none';
+            });
+        }
+        
+        // Fechar modal ao clicar fora
+        if (modalLoginElClose) {
+            modalLoginElClose.addEventListener('click', (e) => {
+                if (e.target === modalLoginElClose) {
+                    modalLoginElClose.style.display = 'none';
+                }
+            });
+        }
+        
+        // Alternar entre tabs
+        if (tabLogin && tabCadastro) {
+            tabLogin.addEventListener('click', () => {
+                tabLogin.classList.add('active');
+                tabCadastro.classList.remove('active');
+                if (formLogin) formLogin.style.display = 'flex';
+                if (formCadastro) formCadastro.style.display = 'none';
+            });
+            
+            tabCadastro.addEventListener('click', () => {
+                tabCadastro.classList.add('active');
+                tabLogin.classList.remove('active');
+                if (formCadastro) formCadastro.style.display = 'flex';
+                if (formLogin) formLogin.style.display = 'none';
+            });
+        }
+        
+        // Fazer login
+        if (btnFazerLogin) {
+            btnFazerLogin.addEventListener('click', async () => {
+                const identificador = document.getElementById('loginIdentificador')?.value.trim();
+                const senha = document.getElementById('loginSenha')?.value;
+                
+                if (!identificador || !senha) {
+                    alert('Por favor, preencha todos os campos');
+                    return;
+                }
+                
+                // Limpar formatação do identificador
+                const identificadorLimpo = identificador.replace(/[().\s\-]/g, '');
+                
+                const resultado = await fazerLogin(identificadorLimpo, senha);
+                if (resultado.sucesso) {
+                    alert('✅ Login realizado com sucesso!');
+                    if (modalLogin) modalLogin.style.display = 'none';
+                    await atualizarInterfaceLogin();
+                } else {
+                    alert(`❌ ${resultado.erro}`);
+                }
+            });
+        }
+        
+        // Fazer cadastro
+        if (btnFazerCadastro) {
+            btnFazerCadastro.addEventListener('click', async () => {
+                const nome = document.getElementById('cadNome')?.value.trim();
+                const telefone = document.getElementById('cadTelefone')?.value.trim();
+                const cpf = document.getElementById('cadCpf')?.value.trim();
+                const dataNascimento = document.getElementById('cadDataNascimento')?.value;
+                const senha = document.getElementById('cadSenha')?.value;
+                
+                if (!nome || !telefone || !cpf || !dataNascimento || !senha) {
+                    alert('Por favor, preencha todos os campos');
+                    return;
+                }
+                
+                if (senha.length < 6) {
+                    alert('A senha deve ter no mínimo 6 caracteres');
+                    return;
+                }
+                
+                const resultado = await cadastrarUsuario(nome, telefone, cpf, dataNascimento, senha);
+                if (resultado.sucesso) {
+                    alert('✅ Cadastro realizado com sucesso!');
+                    const modalLoginClose = document.getElementById("modalLogin");
+                    if (modalLoginClose) modalLoginClose.style.display = 'none';
+                    await atualizarInterfaceLogin();
+                } else {
+                    alert(`❌ ${resultado.erro}`);
+                }
+            });
+        }
+        
+        // Fazer logout
+        if (btnLogout) {
+            btnLogout.addEventListener('click', async () => {
+                await fazerLogout();
+                usuarioAtual = null;
+                pacoteSelecionadoParaAgendamento = null;
+                await atualizarInterfaceLogin();
+                if (nomeInput) nomeInput.value = '';
+                alert('Logout realizado com sucesso');
+            });
+        }
+        
+        // Inicializar interface de login
+        (async () => {
+            await atualizarInterfaceLogin();
+        })();
+
+        // Permitir Enter para enviar
+        nomeInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") btnEnviar.click();
+        });
+    </script>
+</body>
+</html>
+
